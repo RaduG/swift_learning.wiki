@@ -81,3 +81,75 @@ func sayHello(to name: String) -> String {
 
 print(sayHello(to: "Radu"))
 ```
+
+## Default argument values
+Arguments can have default values which means they can be omitted when the function is called. They shouldn't be followed by arguments without default values as a best practice, even though they technically can.
+
+```swift
+func sayHelloWithLocation(to name: String, from location: String? = nil) -> String {
+    if let loc = location {
+         return "Hello, \(name) from \(loc)!"
+    }
+    return "Hello, \(name)!"
+}
+print(sayHelloWithLocation(to: "Radu"))
+print(sayHelloWithLocation(to: "Radu", from: "Romania"))
+```
+
+## Variadic arguments
+Similar to *args in Python. A function can have at most one variadic argument.
+
+```swift
+func sum(_ numbers: Double...) -> Double {
+    var total: Double = 0
+    for n in numbers {
+        total += n
+    }
+    return total
+}
+
+sum(10, 20, 30)
+sum(15.5)
+sum()
+```
+
+## Mutable arguments
+By default a function's arguments are immutable (constants). To allow them to be mutated, changing the value for the caller as well, use inout before the argument type. Inout arguments are also flagged by the caller with &.
+
+```swift
+func swapNumbers(_ a: inout Double, _ b: inout Double) {
+    let temp = a
+    a = b
+    b = temp
+}
+
+var a = 15.5
+var b = 13.7
+print("a=\(a), b=\(b)")
+
+swapNumbers(&a, &b)
+print("a=\(a), b=\(b)")
+```
+
+## Functions are first-class citizens
+func sum(a: Int, b: Int) -> Int {
+    return a + b
+}
+
+let mathFunction: (Int, Int) -> Int = sum
+
+sum(10, 20)
+```
+
+Simple implementation of reduce:
+```swift
+func reduce<T>(_ values: T..., f: (T, T) -> T) -> T {
+    var cum: T = values[0]
+    for value in values[1...] {
+        cum = f(cum, value)
+    }
+    return cum
+}
+
+reduce(10, 20, 30, f: sum) // 60
+```
