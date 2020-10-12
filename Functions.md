@@ -132,6 +132,7 @@ print("a=\(a), b=\(b)")
 ```
 
 ## Functions are first-class citizens
+```swift
 func sum(a: Int, b: Int) -> Int {
     return a + b
 }
@@ -143,13 +144,16 @@ sum(10, 20)
 
 Simple implementation of reduce:
 ```swift
-func reduce<T>(_ values: T..., f: (T, T) -> T) -> T {
-    var cum: T = values[0]
-    for value in values[1...] {
-        cum = f(cum, value)
+func reduce<T>(_ values: T..., f: (T, T) -> T) -> T? {
+    guard values.count > 0 else {
+        return nil
     }
-    return cum
+    var cumul = values[0]
+    for value in values[1...] {
+        cumul = f(cumul, value)
+    }
+    return cumul
 }
 
-reduce(10, 20, 30, f: sum) // 60
+reduce(10, 20, 30, f: sum)! // 60
 ```
