@@ -157,3 +157,38 @@ func reduce<T>(_ values: T..., f: (T, T) -> T) -> T? {
 
 reduce(10, 20, 30, f: sum)! // 60
 ```
+
+## Nested functions
+```swift
+func chooseStepFunction(forward: Bool = true) -> (Int, Int) -> Int {
+    func moveForward(position: Int, by steps: Int) -> Int { position + steps }
+    func moveBackward(position: Int, by steps: Int) -> Int { position - steps }
+
+    return forward ? moveForward : moveBackward
+}
+
+var position = 5
+position = chooseStepFunction()(position, 2)
+print(position)
+
+position = chooseStepFunction(forward: false)(position, 15)
+print(position)
+```
+
+Scoping is as expected:
+
+```swift
+func chooseStepFunction(forward: Bool = true, by steps: Int) -> (Int) -> Int {
+    func moveForward(position: Int) -> Int { position + steps }
+    func moveBackward(position: Int) -> Int { position - steps }
+
+    return forward ? moveForward : moveBackward
+}
+
+var position = 5
+position = chooseStepFunction(by: 2)(position)
+print(position)
+
+position = chooseStepFunction(forward: false, by: 15)(position)
+print(position)
+```
