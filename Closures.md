@@ -49,5 +49,28 @@ map(vals: ["abc", "defg", "hijlk"]) {
 }
 ```
 
-It's also possible to have multiple trailing closures, however all but the first one need to be called by label.
+It's also possible to have multiple trailing closures, however all but the first one need to be called by label. This works in swift 5.3 and up only.
+
+```swift
+func httpGetRequest(to endpoint: String, onSuccess: (String, Int) -> Void, onError: (String, Int) -> Void) {
+    if endpoint.count > 5 {
+        onSuccess("great", 200)
+    } else {
+        onError("oops", 400)
+    }
+}
+
+httpGetRequest(to: "/items") { response, statusCode in 
+    print("Successful request! \(response) \(statusCode)")
+} onError: { response, statusCode in 
+    print("Failed request \(response) \(statusCode)")
+}
+
+httpGetRequest(to: "/its") { response, statusCode in 
+    print("Successful request! \(response) \(statusCode)")
+} onError: { response, statusCode in 
+    print("Failed request \(response) \(statusCode)")
+}
+```
+
 
