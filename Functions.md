@@ -192,3 +192,16 @@ print(position)
 position = chooseStepFunction(forward: false, by: 15)(position)
 print(position)
 ```
+
+Functions can be bound to the enclosing scope:
+
+```swift
+func makeIncrementer(forIncrement amount: Int) -> () -> Int {
+    var runningTotal = 0
+    func incrementer() -> Int {
+        runningTotal += amount
+        return runningTotal
+    }
+    return incrementer
+}
+```
