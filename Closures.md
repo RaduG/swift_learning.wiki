@@ -74,17 +74,7 @@ httpGetRequest(to: "/its") { response, statusCode in
 }
 ```
 
-Closures can be bound to the enclosing scope:
 
-```swift
-func makeIncrementer(forIncrement amount: Int) -> () -> Int {
-    var runningTotal = 0
-    func incrementer() -> Int {
-        
-        runningTotal += amount
-        return runningTotal
-    }
-    return incrementer
-}
-```
-In this case
+
+
+
