@@ -164,6 +164,13 @@ for rank in Rank.allCases {
 
 Note that the raw value can be accessed via the `.rawValue` attribute of an enum case.
 
+Enums with raw values also have a constructor taking a raw value as argument and creating an instance of its matching enum case.
+
+```swift
+// Returns an optional
+print(Rank(rawValue: 7)!)
+```
+
 ## Recursive enumerations
 Enum cases can refer to other enum cases, creating recursive definitions. Recursive cases must be marked with the `indirect` keyword
 
@@ -182,3 +189,4 @@ indirect enum ArithmeticExpression {
   case subtraction(ArithmeticExpression, ArithmeticExpression)
 }
 ```
+
