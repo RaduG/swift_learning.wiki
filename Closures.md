@@ -74,6 +74,45 @@ httpGetRequest(to: "/its") { response, statusCode in
 }
 ```
 
+By default, a closure cannot live longer than the function it was passed to. For example, this snippet:
+
+```swift
+var messagePrinters = [() -> Void]()
+
+func registerMessagePrinter(_ mp: () -> Void) {
+  messagePrinters.append(mp)
+}
+```
+causes a compile-time error:
+
+```
+closures.swift:70:26: error: converting non-escaping parameter 'mp' to generic parameter 'Element' may allow it to escape
+  messagePrinters.append(mp)
+```
+
+To fix this, the closure needs to be marked as **escaping**:
+
+```swift
+var messagePrinters = [() -> Void]()
+
+func registerMessagePrinter(_ mp: @escaping () -> Void) {
+  messagePrinters.append(mp)
+}
+```
+
+However, `@escaping` should be used with care as it can lead to strong reference cycles (Swift uses reference counting). To bind `self` to an escaping closure, it has to be referred to explicitly either in the capture list or in the body of the closure. For example:
+
+```swift
+class SomeClass {
+  var attr = 10
+
+  func makeUsefulThings() {
+    messagePrinters.append({ print("\(self.attr)")})
+    // or
+    messagePrinters.append({ [self] in print("\(attr)")})
+  }
+}
+```
 
 
 
