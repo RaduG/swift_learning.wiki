@@ -107,9 +107,9 @@ class SomeClass {
   var attr = 10
 
   func makeUsefulThings() {
-    messagePrinters.append({ print("\(self.attr)")})
+    registerMessagePrinter({ print("\(self.attr)")})
     // or
-    messagePrinters.append({ [self] in print("\(attr)")})
+    registerMessagePrinter({ [self] in print("\(attr)")})
   }
 }
 ```
