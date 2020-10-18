@@ -1,1 +1,1 @@
-Welcome to the swift_learning wiki!
+Style guide: https://google.github.io/swift/
