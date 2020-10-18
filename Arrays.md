@@ -33,8 +33,10 @@ arr[1...3] = [1, 2, 3]
 
 If the right hand side argument has a different length:
 ```swift
-arr[1...3] = [1, 2] // will remove element at index 3
-arr[1...3] = [1, 2, 3, 4] // will add a new element at position 4 
+// will remove element at index 3
+arr[1...3] = [1, 2]
+// will add a new element at position 4 
+arr[1...3] = [1, 2, 3, 4] 
 ```
 
 ## Inserting an element
