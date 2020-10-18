@@ -1,4 +1,4 @@
-Syntax:
+## Syntax:
 ```swift
 { (params) -> returnType in
     statements
@@ -13,6 +13,8 @@ reduce(
 }, vals: [10, 20, 30])
 ```
 
+## Type inference
+
 Types can also be inferred from context:
 ```swift
 reduce({a, b in
@@ -24,6 +26,8 @@ An even shorter form is possible for closure expressions:
 ```swift
 reduce({ $0 + $1 }, vals: [10, 20, 30])
 ```
+
+## Trailing closures
 
 Trailing closures help make the code look better by providing closures outside the argument list when calling a function. The closure must be the last argument.
 
@@ -73,6 +77,8 @@ httpGetRequest(to: "/its") { response, statusCode in
     print("Failed request \(response) \(statusCode)")
 }
 ```
+
+## Escaping closures
 
 By default, a closure cannot live longer than the function it was passed to. For example, this snippet:
 
