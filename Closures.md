@@ -120,6 +120,22 @@ class SomeClass {
 }
 ```
 
+## Autoclosures
+An autoclosure is used to automatically wrap an expression into a function. 
+
+```swift
+func printIfFails(
+  _ condition: @autoclosure () -> Bool,
+  message: @autoclosure () -> String
+) {
+  if condition() == false {
+    print(message())
+  }
+}
+
+printIfFails(200 > 100, message: "Some numbers for you: \([100, 200, 300])")
+```
+In this example, `200 > 100` and `"Some numbers for you: \([100, 200, 300])"` are not actually evaluated until they are called explicitly. This is how the `assert("condition:message:file:line:")` is implemented.
 
 
 
