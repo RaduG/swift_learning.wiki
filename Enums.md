@@ -99,3 +99,40 @@ hasRed(Colour.rgb(10, 0, 0)) // true
 hasRed(Colour.cmyk(0.2, 0.3, 0.75, 0)) // false
 hasRed(Colour.named("red")) // true
 ```
+
+If all the associated values should be captured as part of the pattern match, use a single var/let:
+
+```swift
+func printIsGray(_ colour: Colour) {
+  switch colour {
+  case let .rgb(red, green, blue) where (
+      red > 0 
+      && red < 255
+      && red == green 
+      && green == blue
+  ):
+    print("\(colour) is gray")
+  case let .cmyk(cyan, magenta, yellow, black) where (
+    cyan == 0 
+    && cyan == magenta 
+    && magenta == yellow 
+    && black > 0
+    && black < 1
+  ):
+    print("\(colour) is gray")
+  case .named("gray"), .named("grey"):
+    print("\(colour) is gray")
+  default:
+    print("\(colour) is not gray")
+  }
+}
+
+printIsGray(Colour.rgb(255, 255, 255))
+printIsGray(Colour.rgb(245, 245, 245))
+printIsGray(Colour.cmyk(0, 0, 0, 0))
+printIsGray(Colour.cmyk(0, 0, 0, 1))
+printIsGray(Colour.cmyk(0, 0, 0, 0.75))
+printIsGray(Colour.named("gray"))
+printIsGray(Colour.named("grey"))
+printIsGray(Colour.named("blue"))
+```
