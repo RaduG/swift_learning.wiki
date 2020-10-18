@@ -136,3 +136,28 @@ printIsGray(Colour.named("gray"))
 printIsGray(Colour.named("grey"))
 printIsGray(Colour.named("blue"))
 ```
+
+## Raw values
+Cases can also have values. Those are constants and are effectively static values associated to each case. For example:
+
+```swift
+enum WhitespaceSequence: String {
+  case tab = "\t"
+  case space = " "
+  case newLine = "\n"
+  case carriageReturn = "\r"
+}
+```
+
+If the type is Int, values can be automatically assigned consecutively:
+
+```swift
+enum Rank: Int, CaseIterable {
+  case two = 2, three, four, five, six, seven, eight, nine, ten
+  case jack = 12, queen, king, ace
+}
+
+for rank in Rank.allCases {
+  print("\(rank): \(rank.rawValue)")
+}
+```
