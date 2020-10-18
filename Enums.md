@@ -190,3 +190,32 @@ indirect enum ArithmeticExpression {
 }
 ```
 
+```swift
+enum ArithmeticExpression {
+  case number(Int)
+  indirect case addition(ArithmeticExpression, ArithmeticExpression)
+  indirect case subtraction(ArithmeticExpression, ArithmeticExpression)
+
+  func describe() -> String {
+    switch self {
+    case let .number(value):
+      return "\(value)"
+    case let .addition(lhs, rhs):
+      return "\(lhs.describe()) + \(rhs.describe())"
+    case let .subtraction(lhs, rhs):
+      return "\(lhs.describe()) - \(rhs.describe())"
+    }
+  }
+}
+
+let exp: ArithmeticExpression = .addition(
+  .subtraction(
+    .number(10), .addition(
+      .number(12), .number(15)
+    )
+  ),
+  .number(25)
+)
+
+print(exp.describe())
+```
