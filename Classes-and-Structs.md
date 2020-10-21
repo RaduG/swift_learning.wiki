@@ -99,3 +99,43 @@ print(inst.property)
 Properties may have getter and setter functions.
 
 ```swift
+struct Line {
+  struct Point {
+    let x: Double
+    let y: Double
+  }
+
+  var p1: Point
+  var p2: Point
+
+  // This property only has a getter
+  var length: Double {
+    sqrt(pow(p2.x - p1.x, 2) + pow(p2.y - p1.y, 2))
+  }
+
+  var centre: Point {
+    get {
+      let cX = p1.x + (p2.x - p1.x) / 2
+      let cY = p1.y + (p2.y - p1.y) / 2
+      return Point(x: cX, y: cY)
+    }
+    // if newCentre not explicitly given, the name newValue is assumed
+    set (newCentre) {
+      let currentCentre = self.centre
+      let deltaX = newCentre.x - currentCentre.x
+      let deltaY = newCentre.y - currentCentre.y
+
+      p1 = Point(x: p1.x + deltaX, y: p1.y + deltaY)
+      p2 = Point(x: p2.x + deltaX, y: p2.y + deltaY)
+    }
+  }
+}
+
+var line = Line(p1: Line.Point(x: 0, y: 0), p2: Line.Point(x: 10, y: 10))
+print(line.length) // 10.0
+print(line.centre) // Point(x: 5.0, y: 0.0)
+line.centre = Line.Point(x: 1, y: 1)
+print(line.length) // 10.0
+print(line.p1) // Point(x: -4.0, y: 1.0)
+print(line.p2) // Point(x: 6.0, y: 1.0)
+```
