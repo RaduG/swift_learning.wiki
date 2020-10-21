@@ -139,3 +139,25 @@ print(line.length) // 10.0
 print(line.p1) // Point(x: -4.0, y: 1.0)
 print(line.p2) // Point(x: 6.0, y: 1.0)
 ```
+
+## Property observers
+Typically used to observe changed in inherited computed properties:
+
+```swift
+// assumes Line is a class rather than a struct
+class SpecialLine: Line {
+  override var centre: Point {
+    willSet (newValue) {
+      print("Setting centre to \(newValue)")
+    }
+
+    didSet {
+      print("Replaced centre \(oldValue) with \(centre)")
+    }
+  }
+}
+
+var specialLine = SpecialLine(p1: Line.Point(x: 0, y: 0), p2: Line.Point(x: 10, y: 10))
+print(specialLine.centre) // Point(x: 5.0, y: 0.0)
+specialLine.centre = SpecialLine.Point(x: 1, y: 1)
+```
