@@ -123,3 +123,8 @@ class AutomaticCar: Car {
 // this will raise a runtime error
 let car = AutomaticCar(topSpeed: 100, gears: 0)
 ```
+
+## Required initialisers
+Required initialisers are used to require all subclasses to implement the initialiser with that signature (unless automatically inherited!). Subclasses must also declare those as required. The override keyword is not necessary when implementing required initialisers. Use the `required` keyword.
+
+
