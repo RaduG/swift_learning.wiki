@@ -332,6 +332,25 @@ class SomeClassWithStaticAttribute {
 }`
 ```
 
+Methods can also be static but they use the `class` keyword instead. In the context of a class method, `self` refers to the type itself.
+
+```swift
+class SomeClassWithStaticFunction {
+  let x: Int
+
+  class func makeInstance(x: Int) -> SomeClassWithStaticFunction {
+    return self.init(x: x + 1)
+  }
+
+  required init(x: Int) {
+    self.x = x
+  }
+}
+
+let inst2 = SomeClassWithStaticFunction.makeInstance(x: 100)
+print(inst2.x)
+```
+
 ## Mutating structs and enums
 As structs and enums are value types, when they are mutated new instances are effectively being created with the new values. A mutating function can also assign a new instance to self.
 
