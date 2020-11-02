@@ -331,3 +331,26 @@ class SomeClassWithStaticAttribute {
   }
 }`
 ```
+
+## Mutating structs and enums
+As structs and enums are value types, when they are mutated new instances are effectively being created with the new values. A mutating function can also assign a new instance to self.
+
+```swift
+struct SmartPoint {
+  var x: Int
+  var y: Int
+
+  mutating func flip() {
+    /// let temp = x
+    /// let x = y
+    /// let y = temp
+    /// equivalent to
+    self = SmartPoint(x: y, y: x)
+  }
+}
+
+var p1 = SmartPoint(x: 10, y: 20)
+print(p1)
+p1.flip()
+print(p1)
+```
