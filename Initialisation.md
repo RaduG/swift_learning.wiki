@@ -127,4 +127,27 @@ let car = AutomaticCar(topSpeed: 100, gears: 0)
 ## Required initialisers
 Required initialisers are used to require all subclasses to implement the initialiser with that signature (unless automatically inherited!). Subclasses must also declare those as required. The override keyword is not necessary when implementing required initialisers. Use the `required` keyword.
 
+## Dynamic default value
+The swift pattern for providing computed default values for properties (e.g. random number) is to define their value as a closure and call it.
+
+```swift
+class Person {
+  var age: Int = {
+    Int.random(in: 1...100)
+  }()
+
+  init() {}
+
+  init(age: Int) {
+    self.age = age
+  }
+}
+
+let p1 = Person()
+print(p1.age)
+let p2 = Person()
+print(p2.age)
+```
+
+
 
