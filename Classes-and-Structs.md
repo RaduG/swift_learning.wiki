@@ -399,3 +399,22 @@ print(tl)
 tl.next()
 print(tl)
 ```
+
+## Subscripts
+Classes, structs and enums can implement subscript access with arbitrary numbers of parameters. Subscripts can also have setters just like computed properties.
+
+```swift
+struct PowersTable {
+  let base: Int
+
+  subscript(power: Int) -> Double {
+    return pow(Double(base), Double(power))
+  }
+}
+
+let tbl = PowersTable(base: 2)
+for p in 1...5 {
+  print(tbl[p])
+}
+```
+
