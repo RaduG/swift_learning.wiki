@@ -318,3 +318,16 @@ print("\(person10.heightCm), \(person10.age), \(person10.$heightCm), \(person10.
 ```
 
 
+## Static properties
+To define static properties, declare them as `static`. Static members are not accessible through instances.
+
+```swift
+class SomeClassWithStaticAttribute {
+  static var limit = 20
+  let x: Int
+
+  init(x: Int) {
+    self.x = x
+  }
+}`
+```
