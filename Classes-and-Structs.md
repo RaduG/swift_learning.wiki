@@ -275,5 +275,46 @@ person10.age = 122
 print("\(person10.heightCm), \(person10.age)")
 ```
 
+Property wrappers can also expose a "projected value" which is accessible using the same variable name, but with a prepended `$`. In the example below, `projectedValue` is used to show if the stored value exceeded the limit.
+
+```swift
+@propertyWrapper
+struct AlwaysLessThan {
+  private let limit: Double
+  private var currentValue: Double
+
+  var projectedValue: Bool = false
+  var wrappedValue: Double {
+    get {
+      self.currentValue
+    }
+    set {
+      self.currentValue = min(newValue, self.limit)
+      self.projectedValue = newValue > self.limit
+    }
+  }
+
+  init(limit: Double) {
+    self.limit = limit
+    self.currentValue = 0
+  }
+
+  init(wrappedValue: Double, limit: Double) {
+    self.limit = limit
+    self.currentValue = min(limit, wrappedValue)
+  }
+}
+
+struct NewPerson {
+  @AlwaysLessThan(limit: 220) var heightCm: Double
+  @AlwaysLessThan(limit: 99) var age: Double
+}
+
+var person10 = NewPerson()
+print("\(person10.heightCm), \(person10.age), \(person10.$heightCm), \(person10.$age)")
+person10.heightCm = 250
+person10.age = 122
+print("\(person10.heightCm), \(person10.age), \(person10.$heightCm), \(person10.$age)")
+```
 
 
