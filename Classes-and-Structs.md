@@ -161,3 +161,119 @@ var specialLine = SpecialLine(p1: Line.Point(x: 0, y: 0), p2: Line.Point(x: 10, 
 print(specialLine.centre) // Point(x: 5.0, y: 0.0)
 specialLine.centre = SpecialLine.Point(x: 1, y: 1)
 ```
+**Note:** If passing a property with observer as an `inout` argument, its observers will always be called due to the copy-in copy-out memory model.
+
+## Property wrappers
+Property wrappers allow separation and reusing of management code across properties.
+
+Basic example:
+```swift
+@propertyWrapper
+struct AlwaysInt {
+  private var n: Int
+
+  init() {
+    self.n = 0
+  }
+
+  var wrappedValue: Double {
+    get {
+      Double(self.n)
+    }
+    set {
+      self.n = Int(newValue)
+    }
+  }
+}
+
+struct Baby {
+  @AlwaysInt var age: Double
+}
+
+var baby = Baby()
+print(baby.age)
+baby.age = 12.3
+print(baby.age)
+```
+
+However, in the example above, `Baby.age` cannot have a default value set in `Baby` because `AlwaysInt` does not have an appropriate constructor for it. To fix this:
+
+```swift
+@propertyWrapper
+struct AlwaysInt {
+  private var n: Int
+
+  init() {
+    self.n = 0
+  }
+
+  init(wrappedValue: Double) {
+    self.n = Int(wrappedValue)
+  }
+
+  var wrappedValue: Double {
+    get {
+      Double(self.n)
+    }
+    set {
+      self.n = Int(newValue)
+    }
+  }
+}
+
+struct Baby {
+  @AlwaysInt var age: Double
+
+  init(age: Double) {
+    self.age = age
+  }
+}
+
+var baby = Baby(age: 15)
+print(baby.age)
+baby.age = 12.3
+print(baby.age)
+```
+
+It's also possible to have more than one argument for a property wrapper, in which case they can be "dynamic":
+
+```swift
+@propertyWrapper
+struct AlwaysLessThan {
+  private let limit: Double
+  private var currentValue: Double
+
+  var wrappedValue: Double {
+    get {
+      self.currentValue
+    }
+    set {
+      self.currentValue = min(newValue, self.limit)
+    }  
+  }
+
+  init(limit: Double) {
+    self.limit = limit
+    self.currentValue = 0
+  }
+
+  init(wrappedValue: Double, limit: Double) {
+    self.limit = limit
+    self.currentValue = min(limit, wrappedValue)
+  }
+}
+
+struct NewPerson {
+  @AlwaysLessThan(limit: 220) var heightCm: Double
+  @AlwaysLessThan(limit: 99) var age: Double
+}
+
+var person10 = NewPerson()
+print("\(person10.heightCm), \(person10.age)")
+person10.heightCm = 250
+person10.age = 122
+print("\(person10.heightCm), \(person10.age)")
+```
+
+
+
