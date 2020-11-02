@@ -342,8 +342,8 @@ struct SmartPoint {
 
   mutating func flip() {
     /// let temp = x
-    /// let x = y
-    /// let y = temp
+    /// x = y
+    /// y = temp
     /// equivalent to
     self = SmartPoint(x: y, y: x)
   }
@@ -353,4 +353,30 @@ var p1 = SmartPoint(x: 10, y: 20)
 print(p1)
 p1.flip()
 print(p1)
+```
+
+```swift
+enum TrafficLight {
+  case red, redAmber, green, amber
+
+  mutating func next() {
+    switch self {
+    case .red:
+      self = .redAmber
+    case .redAmber:
+      self = .green
+    case .green:
+      self = .amber
+    case .amber:
+      self = .red
+    }
+  }
+}
+
+var tl = TrafficLight.red
+print(tl)
+tl.next()
+print(tl)
+tl.next()
+print(tl)
 ```
