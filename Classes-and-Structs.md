@@ -418,3 +418,15 @@ for p in 1...5 {
 }
 ```
 
+```swift
+class SomeClass {
+  subscript(indices: Int...) -> Int {
+    print(indices)
+    return 0
+  }
+}
+
+let sc = SomeClass()
+print(sc[1, 2, 3])
+```
+
