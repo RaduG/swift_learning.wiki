@@ -19,3 +19,38 @@ Functions that throw errors must be declared as such by including the keyword `t
 ```swift
 func someFunc(a: Int, b: Double) throws -> String
 ```
+
+## Handling throwing code
+To execute a function that can throw an error, `try` must always be used:
+
+```swift
+enum Errors: Error {
+  case evenNumber
+}
+
+func functionThatThrows(_ n: Int) throws -> Int {
+  if n % 2 == 0 {
+    throw Errors.evenNumber
+  }
+
+  return n
+}
+
+let n = try functionThatThrows(100) // without try, a compiler error is triggered
+```
+
+It is possible to automatically convert the result of a try expression into an Optional  using `try?`:
+
+```swift
+let n = try? functionThatThrows(100)
+if n == nil {
+    print("Error thrown!")
+}
+```
+
+It is also possible to disable error propagation by using `try!`, which will in turn cause a runtime error if an error is actually thrown by that expression.
+
+```swift
+let n = try! functionThatThrows(101) // we know that this will not raise an error
+```
+
