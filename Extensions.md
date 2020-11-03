@@ -7,6 +7,8 @@ Extensions in Swift can:
 * Define and use new nested types
 * Make an existing type conform to a protocol
 
+Extensions affect all future and existing instances of the extended type.
+
 Syntax:
 ```swift
 extension SomeType {
@@ -16,4 +18,15 @@ extension SomeType {
 extension SomeType: Protocol1, Protocol2 {
   // extends SomeType with protocol conformance
 }
+```
+
+## Example
+```swift
+extension Int {
+  var squared: Int {
+    self * self
+  }
+}
+
+print(10.squared)
 ```
