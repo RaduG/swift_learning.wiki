@@ -179,7 +179,7 @@ class ATM {
 
     guard card.authenticate(pin: pin) else {
       print("Incorrect PIN!")
-      throw ATM.ATMError.invalidPin
+      throw ATMError.invalidPin
     }
     
     print("PIN correct!")
@@ -191,7 +191,7 @@ class ATM {
 
     guard let op = ATM.ATMOperation(rawValue: readLine()!) else {
       print("Invalid operation!")
-      throw ATM.ATMError.invalidOperation
+      throw ATMError.invalidOperation
     }
 
     if op == ATM.ATMOperation.withdraw {
@@ -206,13 +206,13 @@ class ATM {
 
   func withdraw(card: Card, amount: Double) throws {
     if amount > availableCash {
-      throw ATM.ATMError.notEnoughCash
+      throw ATMError.notEnoughCash
     }
 
     if card.debit(amount: amount) {
       print("Withdrawing \(amount) from card \(card)")
     } else {
-      throw ATM.ATMError.insufficientFunds(requestedAmount: amount, balance: card.balance())
+      throw ATMError.insufficientFunds(requestedAmount: amount, balance: card.balance())
     }
   }
 }
