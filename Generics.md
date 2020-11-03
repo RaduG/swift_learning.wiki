@@ -86,4 +86,36 @@ struct Queue<Item> {
 }
 ```
 
+Associated types can also have constraints:
+
+```swift
+associatedtype Item: Equatable
+```
+
+```swift
+protocol SuffixableContainer: Container {
+  associatedtype Suffix: SuffixableContainer where Suffix.Item == Item
+  func suffix(_ size: Int) -> Suffix
+}
+```
+
+```swift
+extension Queue where Item == Int {
+  func average() -> Int {
+    var sum: Int = 0
+
+    for index in 0..<size {
+      sum += self[index]
+    }
+
+    return sum / size  
+  }
+}
+
+var queue = Queue<Int>()
+queue.push(12)
+queue.push(13)
+
+print(queue.average())
+```
 
