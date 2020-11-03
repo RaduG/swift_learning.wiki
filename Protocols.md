@@ -57,3 +57,28 @@ extension SomeOtherStruct: TextRepresentable {}  // conformance after declaratio
 var myDict: [TextRepresentable: Double] = [SomeStruct(12): 12, SomeStruct(13.5): 17]
 print(myDict.textDescription)
 ```
+
+## Class-only protocols
+
+```swift
+protocol ClassOnlyProtocol: AnyObject {}
+```
+
+## Protocol composition
+`&` can be used to compose protocols
+
+```swift
+func myFunc(x: SomeProtocol & SomeOtherProtocol) {}
+```
+`x` must conform to both `SomeProtocol` and `SomeOtherProtocol`.
+
+## Protocol extensions
+Protocols can be extended to actually provide implementations:
+
+```swift
+extension RandomNumberGenerator {
+  func randomBool() -> Bool {
+    return random() > 0.5
+  }
+}
+```
