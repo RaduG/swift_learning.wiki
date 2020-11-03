@@ -49,3 +49,7 @@ for item in items {
   }
 }
 ```
+
+## Nonspecific types
+* `Any` - matches any object instance, including functions
+* `AnyObject` - matches only class instances
