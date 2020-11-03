@@ -54,3 +54,19 @@ It is also possible to disable error propagation by using `try!`, which will in 
 let n = try! functionThatThrows(101) // we know that this will not raise an error
 ```
 
+## Do-catch
+Errors can be caught by using the `do-catch` statement together with `try` expressions. The catch clauses don't have to be exhaustive (unlike case statements).
+
+```swift
+do {
+  try expression1
+  // other statements
+  try expression2
+} catch ErrorType1, ErrorType2 {
+  //
+} catch ErrorType1 where ... {
+  //
+} catch {
+  // catch all / fallback
+}
+```
