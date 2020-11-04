@@ -119,3 +119,18 @@ queue.push(13)
 print(queue.average())
 ```
 
+Where clauses can also be written on a method-by-method basis:
+
+```swift
+extension Queue {
+  func average() -> Int where Item == Int {
+    var sum: Int = 0
+
+    for index in 0..<size {
+      sum += items[index]
+    }
+
+    return sum / size  
+  }
+}
+```
