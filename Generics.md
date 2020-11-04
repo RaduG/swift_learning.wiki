@@ -134,3 +134,31 @@ extension Queue {
   }
 }
 ```
+
+Associated types can also have where clauses:
+
+```swift
+protocol Container {
+  associatedtype Item
+  mutating func append(_ item: Item)
+  var count: Int { get }
+  subscript(i: Int) -> Item { get }
+
+  associatedtype Iterator: IteratorProtocol where Iterator.Element == Item
+  func makeIterator() -> Iterator
+}
+```
+
+## Generic subscripts
+```swift
+extension Container {
+  subscript<Indices: Sequence>(indices: Indices) -> [Item]
+    where Indices.Iterator.Element == Int {
+      var result = [Item]()
+      for index in indices {
+        result.append(self[index])
+      }
+      return result
+  }
+}
+```
