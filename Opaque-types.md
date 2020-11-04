@@ -97,6 +97,8 @@ func makeTrapezoid(size: Int) -> some Shape {
 }
 ```
 
-```error: function declares an opaque return type, but the return statements in its body do not have matching underlying types
-func makeTrapezoid(size: Int) -> some Shape {```
+```
+error: function declares an opaque return type, but the return statements in its body do not have matching underlying types
+func makeTrapezoid(size: Int) -> some Shape {
+```
 
